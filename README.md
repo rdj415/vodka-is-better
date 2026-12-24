@@ -1,6 +1,6 @@
 # Vodka is Better
 
-An independent community build of **VODKA 0.9.1** by **rdj415**. Original project by **skuza** and the VODKA contributors.
+An independent community build of **VODKA 0.9.1** by **rdj415**. Original project by **skuza** and the [VODKA contributors](CONTRIBUTORS.md).
 
 ## Big Screen Mode
 
@@ -383,6 +383,8 @@ To package a clean checkout, run the release script. For a local test build with
 The script builds `vodka.exe` with `-C target-cpu=x86-64-v3` and bundles it with `vodka-launcher.exe` and the replacement shaders. It writes the portable folder, ZIP, installer and checksums under `dist\`. Use `-SkipInstaller` for a portable build. This also removes any previous installer from `dist\`. Use `-TargetDir` for a dedicated Cargo output directory or `-SkipBuild` to repackage an existing compatible release build. Extract the resulting ZIP outside the checkout and follow the quick start.
 
 ## License and credits
+
+[Contributor directory](CONTRIBUTORS.md) · [Community credits](CONTRIBUTORS.md#community-credits) · [Big Screen Mode credits](CONTRIBUTORS.md#big-screen-mode)
 
 VODKA is licensed under **GPL-3.0-or-later**. Third-party source retains its upstream notices. Publish each binary release alongside equivalent access to the complete corresponding source for that exact build at no additional charge, including its build scripts, shader sources, and launcher sources when applicable. See [LICENSE](LICENSE) and [GPLv3 section 6](https://www.gnu.org/licenses/gpl-3.0.html#section6).
 
