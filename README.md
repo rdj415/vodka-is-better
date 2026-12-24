@@ -1,3 +1,21 @@
+# Vodka is Better
+
+An independent community build of **VODKA 0.9.1** by **rdj415**. Original project by **skuza** and the VODKA contributors.
+
+## Big Screen Mode
+
+Select **Big Screen Mode** in the launcher to browse profiles and start the game with a controller. The launcher stays in Big Screen while shaders are prepared and returns to it when you finish playing. Press Back or Escape to bring up the exit prompt.
+
+[Big Screen source](launcher/src/tv-mode.ts) · [Controller navigation](launcher/src/gamepad-nav.ts) · [Launcher tests](launcher/tests/tv-launcher.test.mjs)
+
+This version also records a short local startup trace, protects saved profiles when configuration reads fail and checks saves before import.
+
+## Upstream documentation
+
+The download links and support channels below belong to the original VODKA project. This fork is maintained separately.
+
+---
+
 # VODKA
 
 **[🌐 vodka.build](https://vodka.build/)** · **[💬 Join VODKA on Fluxer](https://fluxer.gg/KWtkSeP9)** · **[☕ Support on Ko-fi](https://ko-fi.com/skuza)**
