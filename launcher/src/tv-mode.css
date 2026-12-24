@@ -37,32 +37,6 @@ dialog.tv-mode {
   padding: 4.4vh 5.1vw 3.7vh;
 }
 
-/* Classic uses the desktop typeface and wordmark with a static skyline. */
-dialog.tv-classic { --tv-font: var(--font-sans); }
-.tv-classic .tv-stage::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(#0c0c198a, transparent 22%, transparent 46%, var(--night) 85%),
-    linear-gradient(90deg, var(--night), #100e20ee 17%, #160e25a8 39%, transparent 60%),
-    url('./tv-sunset.svg') 68% 42% / cover no-repeat;
-}
-.tv-classic .tv-hero h1 {
-  width: max-content;
-  font: italic 900 min(9.2vw, 15.4vh)/.96 Archivo, var(--font-display);
-  font-stretch: 118%;
-  letter-spacing: -.025em;
-}
-.tv-classic button { font-weight: 650; }
-.tv-classic .tv-top > span { font-weight: 750; }
-.tv-classic .tv-tiles button { min-height: 7em; padding-block: 1.15em; }
-.tv-classic .tv-tiles button svg { width: 1.65em; height: 1.65em; margin-bottom: .6em; color: #dec1ff; }
-.tv-classic .tv-tiles button:nth-child(2) svg { color: #9ddeff; }
-.tv-classic .tv-tiles button:nth-child(3) svg { color: #ffb79b; }
-
 .tv-vista {
   position: fixed;
   inset: 0;
@@ -80,7 +54,7 @@ dialog.tv-classic { --tv-font: var(--font-sans); }
     linear-gradient(#0a091cbc 0%, #09091b24 19%, transparent 52%, #0c0b1c2b 61%, #0c0b1ceb 80%, #0b0a19 100%),
     linear-gradient(90deg, #0d0d20fa, #0d0c20eb 17%, #0c0b1dda 28%, #120d1dba 39%, transparent 56%);
 }
-[dir="rtl"] .tv-vista, [dir="rtl"] .tv-classic .tv-stage::before { transform: scaleX(-1); }
+[dir="rtl"] .tv-vista { transform: scaleX(-1); }
 .tv-stage:not([data-view="home"]) .tv-vista { opacity: .73; }
 .tv-mode .tv-top button.tv-audio {
   width: 2.8em;
@@ -166,7 +140,6 @@ dialog.tv-classic { --tv-font: var(--font-sans); }
 .tv-status[data-ready="true"]::before { background: #64eabb; box-shadow: 0 0 .8em #64eabb88; }
 .tv-actions { align-items: stretch; }
 .tv-has-message .tv-hero { padding-block: 0 1em; }
-.tv-has-message.tv-classic .tv-hero h1 { font-size: min(6.4vw, 10.2vh); }
 .tv-has-message.tv-cinematic .tv-hero h1 { width: min(28vw, 43vh); }
 .tv-message {
   display: flex;
@@ -309,7 +282,6 @@ dialog.tv-classic { --tv-font: var(--font-sans); }
 @media (max-width: 900px) {
   .tv-tiles .tv-prop { width: 4.1em; height: 4.1em; margin-bottom: -.58em; }
   .tv-tiles button { min-height: 6.46em; }
-  .tv-classic .tv-tiles button { padding-block: .9em; min-height: 6.46em; }
   .tv-hero .tv-actions button { padding-inline: 1em; }
 }
 @media (max-width: 620px) {
@@ -430,7 +402,7 @@ dialog.tv-classic { --tv-font: var(--font-sans); }
   .tv-clock time { font-size: 12vw; }
 }
 @media (forced-colors: active) {
-  .tv-classic .tv-stage::before, .tv-vista { display: none; }
+  .tv-vista { display: none; }
   .tv-mode .tv-tiles button:nth-child(n) { background: ButtonFace; }
   :is(html, html[data-input-mode="gamepad"]) dialog.tv-mode button:focus { outline-color: Highlight; box-shadow: none; }
   .tv-progress-track { outline: 1px solid CanvasText; }

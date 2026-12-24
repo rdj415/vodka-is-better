@@ -276,3 +276,33 @@ test('only the dismissed first-run failure stays hidden', () => {
   app.process = { ...process }
   assert.equal(app.tv.snapshot().message.text, process.message)
 })
+
+test('Big Screen always opens the cinematic layout, including after a classic preference', () => {
+  const functions = ['openTvMode', 'tvButton', 'tvHeader', 'tvScenery', 'tvHome', 'tvPreferred']
+  const nodes = statements.filter(node => ts.isFunctionDeclaration(node) && functions.includes(node.name?.text))
+  const script = new Script(launcherScript(nodes.map(node => node.getText().replace(/^export /, '')).join('\n')))
+  for (const previous of [null, 'classic', 'cinematic']) {
+    const classes = new Set()
+    const content = { classList: { toggle() {} }, querySelector: () => null }
+    const stage = { querySelector: selector => selector === 'time' ? {} : { hidden: true } }
+    const dialog = {
+      dataset: {}, classList: { add: (...names) => names.forEach(name => classes.add(name)), toggle() {} },
+      setAttribute() {}, addEventListener() {}, showModal() {}, querySelectorAll: () => [],
+      querySelector: selector => ({ '.tv-stage': stage, '.tv-content': content })[selector],
+    }
+    const context = {
+      document: { querySelector: () => null, createElement: () => dialog, body: { append() {} } },
+      localStorage: { getItem: key => key === 'vodka.bigScreenStyle' ? previous : null },
+      icons: {}, t: key => key, esc: text => text, getLanguage: () => 'en',
+      tvEffects: () => ({ present() {} }), wireTvControls() {},
+    }
+    script.runInNewContext(context)
+    context.openTvMode({ fullscreen() {}, snapshot: () => ({ phase: 'idle', profiles: [], status: 'Ready' }) })
+    assert.ok(classes.has('tv-cinematic'))
+    assert.match(dialog.innerHTML, /class="tv-vista"/)
+    assert.match(dialog.innerHTML, /data-tv="vista"/)
+    assert.doesNotMatch(dialog.innerHTML, /data-tv="style"/)
+    assert.match(content.innerHTML, /afterglow\/profile\.png/)
+    assert.match(content.innerHTML, /data-tv="play"/)
+  }
+})

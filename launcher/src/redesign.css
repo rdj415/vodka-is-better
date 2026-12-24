@@ -152,86 +152,15 @@
   border-radius: 20px;
 }
 
-/* Community and support keep the look players already know. */
-.top .rail-links {
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-}
-.top .rail-link {
-  flex: none;
-  height: 34px;
-  min-height: 34px;
-  padding: 0 10px;
-  gap: 6px;
-  transform: skewX(var(--sk));
-  border-radius: 4px;
-  box-shadow:
-    inset 0 1px 0 #fff4,
-    0 6px 15px -7px #0009;
-}
-.top .rail-link > * {
-  transform: skewX(12deg);
-}
-.top .rail-link-text {
-  position: static;
-  width: auto;
-  height: auto;
-  overflow: visible;
-  clip: auto;
-  clip-path: none;
-  display: flex;
-  gap: 1px;
-  white-space: nowrap;
-}
-.top .rail-link-text strong {
-  text-transform: uppercase;
-  font: italic 800 12px/1.1 var(--font-sans);
-}
-.top .rail-link.website strong {
-  text-transform: none;
-}
-.top .rail-link-text small {
-  font: 600 11px/1.1 var(--font-sans);
-}
-.top .rail-link:hover {
-  transform: skewX(var(--sk)) translateY(-1px);
-}
-@media (max-width: 1240px) {
-  .top .rail-link-text small {
-    display: none;
-  }
-}
-.top.compact-links .nv {
+.top.compact-nav .nv {
   font-size: 16px;
   padding-inline: 10px;
 }
-.top.compact-links .brand {
+.top.compact-nav .brand {
   gap: 7px;
 }
-.top.compact-links .brand b {
+.top.compact-nav .brand b {
   font-size: 22px;
-}
-.top.compact-links .rail-link {
-  padding-inline: 7px;
-  gap: 4px;
-}
-.top.compact-links .rail-link-text strong {
-  font-size: 11px;
-}
-.top.compact-links .rail-link-text small,
-.top.support-icons .rail-link:not(.website) .rail-link-text,
-.top.icon-links .rail-link-text {
-  display: none;
-}
-.top.support-icons .rail-link:not(.website),
-.top.icon-links .rail-link {
-  width: 36px;
-  justify-content: center;
 }
 
 /* ------------------------------------------------------------------ tabs */
