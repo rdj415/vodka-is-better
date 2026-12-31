@@ -1,6 +1,274 @@
-# Vodka is Better
+# VODKA Is Better
 
-An independent community build of **VODKA 0.9.2** by **rdj415**. Original project by **skuza** and the [VODKA contributors](CONTRIBUTORS.md).
+An independent community build maintained by **rdj415**. Original VODKA project by **skuza** and the [VODKA contributors](CONTRIBUTORS.md).
+
+## Kestrel Preview
+
+**VODKA Is Better 0.9.3** is an experimental Windows x64 build. **Kestrel** is the codename for this community update, named after a small falcon (пустельга). The name has no connection to any official game technology. The project is independent of the game's developer and publisher.
+
+> [!IMPORTANT]
+> **Setup 3.4 is on hold.** No Kestrel installer is available from this repository. Distribution permissions for bundled artwork and a benchmark component remain unconfirmed. The installer also contains local build paths. Check [GitHub Releases](https://github.com/rdj415/vodka-is-better/releases) for availability. The [0.9.2 instructions](#quick-start) apply to the earlier version.
+
+[Frame times](#frame-rates-and-frame-times) · [Run status](#session-log) · [Memory](#ram-and-vram) · [Flights](#dynamic-benchmark) · [Graphics](#graphics-settings) · [Setup checks](#setup-and-launcher-checks) · [0.9.2 guide](#big-screen-mode) · [Credits](#license-and-credits)
+
+The preview adds a PS5 Pro graphics profile, a two-minute Dynamic Benchmark flight and a benchmark history that keeps frame data even when a run fails validation. The launcher can download components through SOCKS5 and shows the shader cache folder before preparation. Setup 3.4 retains the existing 0.9.3 shader cache key. Reuse depends on the GPU profile and graphics settings.
+
+### Test system
+
+**One PC, 11 sessions, 9 with frame data, 0 scored runs.** These diagnostics come from the VODKA 0.9.3 benchmark journal for 31 December 2026 (UTC+10). They cover the preview testing period. They exclude P1 data and do not establish a performance gain, visual parity, stable 30 FPS or a minimum specification for Kestrel.
+
+| Component | Test configuration |
+| --- | --- |
+| CPU and memory | Intel Core i5-12400F · 16 GB DDR4 |
+| GPU | NVIDIA GeForce RTX 5060 Ti · 16 GB VRAM · driver 616.64 (32.0.16.1664) |
+| Runner | VIrage 0.7.3 · current settings · VODKA 0.9.3 |
+| Graphics profile | PS5 Pro on PC. The core uses `series-x` internally with `proDetail = true`. All testing took place on the PC. |
+| Resolution | DLSS Ultra Quality upscaled **1472×832 → 1920×1080**. No native 1080p runs here. |
+| Frame delivery | Frame Generation off · Ray Reconstruction on · Reflex Boost · frame pacing off · VSync requested off |
+| Ray tracing | Hardware RT requested · Ultra BVH and reflections · Low RT directional shadows · dynamic and LOD light RT shadows on |
+| Quality | Mixed High and Ultra, with Medium timecycle and volumetric lighting. Texture detail Full, texture quality High. |
+
+### Frame rates and frame times
+
+**Every row is diagnostic.** The 12:36 Dynamic flight averaged **29.17 FPS** with an **11.50 FPS 1% low**. Six of its 14 phases averaged at least 30 FPS. The camera log had a gap, so the flight did not qualify for a score.
+
+| Start | Route | Avg FPS | 1% low | P95 ms | P99 ms | Max ms | Intervals | Timed s |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 05:01:16 | Reference | 32.69 | 13.93 | 44.41 | 56.57 | 288.51 | 5536 | 169.338 |
+| 05:16:32 | Atlantic night | 27.53 | 11.36 | 49.96 | 62.85 | 515.15 | 8077 | 293.435 |
+| 05:55:35 | Dynamic morning | 26.62 | 8.12 | 55.91 | 69.03 | 519.08 | 3193 | 119.931525 |
+| 11:35:52 | Fast Drive warm-up | 29.94 | 12.91 | 49.47 | 61.44 | 306.40 | 5151 | 172.028 |
+| 11:40:26 | Fast Drive attempt | 30.08 | 11.68 | 49.94 | 62.85 | 256.79 | 4052 | 134.730 |
+| 12:20:06 | Downtown | 26.82 | 11.21 | 54.19 | 66.35 | 272.27 | 1610 | 60.021 |
+| 12:23:36 | Abismo Key Road | 36.92 | 18.68 | 34.85 | 38.92 | 243.07 | 2217 | 60.052 |
+| 12:27:55 | Atlantic day/night | 28.59 | 14.11 | 47.06 | 58.72 | 239.75 | 11893 | 415.965 |
+| 12:36:49 | Dynamic midday | 29.17 | 11.50 | 49.75 | 57.32 | 270.75 | 3500 | 119.967 |
+
+Start times identify sessions throughout the tables. The timed window covers recorded frame intervals and can be shorter than the full session. Average FPS is the interval count divided by timed seconds. **1% low** is 1,000 divided by the mean duration in milliseconds of the slowest 1% of intervals. P95 and P99 describe the 95th and 99th percentiles of interval duration. Max is the longest recorded interval.
+
+The journal's recovered statistics supply eight rows, including the Fast Drive warm-up whose initial summary lacked a 1% low. The morning Dynamic flight has its own detailed report. Multi-stage entries pool the recorded intervals within that session. Routes, interruptions and warm-up conditions differ, so comparisons between rows cannot measure a speedup.
+
+### Session log
+
+| Start | Run ID | Route | Type | Status | Reason for exclusion |
+| --- | --- | --- | --- | --- | --- |
+| 05:00:32 | `run-rIjfSF` | Reference | Warm-up | `failed` | Background CPU/GPU load exceeded limits (exit 16). No route started. |
+| 05:01:16 | `run-FKvjEL` | Reference | Warm-up | `failed` | Windows load counters stopped responding (exit 19). Three of six stages started. |
+| 05:16:32 | `run-8iVGXY` | Atlantic night | Warm-up | `failed` | Windows load counters stopped responding (exit 19). |
+| 05:55:26 | `run-d1jiPG` | Reference | Warm-up | `cancelled` | Cancelled before any route started. |
+| 05:55:35 | `run-VEy8I7` | Dynamic morning | Attempt | `contaminated` | Camera gap, incomplete event check at 12 s and a 519.08 ms Present gap. |
+| 11:35:52 | `run-u9LQdd` | Fast Drive | Warm-up | `complete` | Warm-up only. The runner excluded it from scoring. |
+| 11:40:26 | `run-QZmnft` | Fast Drive | Attempt | `failed` | `camera_not_on_route` (exit 10). |
+| 12:20:06 | `run-p5cVLt` | Downtown | Warm-up | `contaminated` | Background load or loss of window focus. |
+| 12:23:36 | `run-y5hFbp` | Abismo Key Road | Warm-up | `contaminated` | Background load or loss of window focus. |
+| 12:27:55 | `run-bXP02p` | Atlantic day/night | Warm-up | `failed` | Day completed. Windows load counters stopped responding at night (exit 19). |
+| 12:36:49 | `run-x9G4Xd` | Dynamic midday | Attempt | `contaminated` | `sampling_gap_over_500ms` in camera telemetry. The frame log passed validation. |
+
+The two early stops at 05:00:32 (36.424 s) and 05:55:26 (3.429 s) recorded no frames, effective settings or memory samples. All six Reference stages were marked `not_run` in both sessions. A completed warm-up or stage does not make the session a scored run.
+
+### RAM and VRAM
+
+All memory figures are **GiB** (MiB ÷ 1,024), rounded to two decimals. RAM is the sampled process mean and peak over the **entire session**. VRAM is the reported median and peak and can include other GPU use. The median budget was 15,282 MiB wherever reported. A dash means no sample was available.
+
+| Start | Route | Session s | RAM mean | RAM peak | VRAM median | VRAM peak |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 05:01:16 | Reference | 451.738 | 5.24 | 6.55 | 6.84 | 8.02 |
+| 05:16:32 | Atlantic night | 375.589 | 4.73 | 7.29 | 7.72 | 7.81 |
+| 05:55:35 | Dynamic morning | 515.901 | 5.39 | 8.05 | 8.03 | 8.61 |
+| 11:35:52 | Fast Drive warm-up | 273.075 | 4.46 | 8.00 | 7.36 | 7.80 |
+| 11:40:26 | Fast Drive attempt | 211.934 | 5.12 | 8.57 | 7.38 | 7.63 |
+| 12:20:06 | Downtown | 151.125 | 4.79 | 8.41 | — | — |
+| 12:23:36 | Abismo Key Road | 137.748 | 6.96 | 8.49 | 6.16 | 6.35 |
+| 12:27:55 | Atlantic day/night | 505.323 | 5.08 | 8.68 | 7.92 | 8.08 |
+| 12:36:49 | Dynamic midday | 176.977 | 5.71 | 8.66 | 7.58 | 7.78 |
+
+The highest sampled process RAM was **8.68 GiB** during Atlantic day/night. The highest reported VRAM was **8.61 GiB** during the morning flight. The GPU had 16 GB of VRAM. These measurements cannot establish compatibility with an 8 GB card.
+
+### Route stages
+
+The 05:01 Reference warm-up stopped during Atlantic Coast. Port Gellhorn Road, Jason's House and Fast Drive were marked `not_run`. The stage records give frame counts and percentiles. Stage-level 1% lows and maxima were unavailable for these routes.
+
+| Start | Stage | Status | Avg FPS | P95 ms | P99 ms | Frames |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| 05:01:16 | Abismo Key Road | `contaminated` | 37.55 | 33.94 | 40.81 | 2255 |
+| 05:01:16 | Downtown | `contaminated` | 29.54 | 48.60 | 62.98 | 1773 |
+| 05:01:16 | Atlantic Coast | `failed` | 30.60 | 46.31 | 56.52 | 1508 |
+| 05:16:32 | Night | `failed` | 27.53 | 49.96 | 62.85 | 8077 |
+| 11:35:52 | Day/night | `complete` | 29.94 | 49.47 | 61.44 | 5151 |
+| 11:40:26 | Day/night | `failed` | 30.08 | 49.94 | 62.85 | 4052 |
+| 12:20:06 | Day/night | `contaminated` | 26.82 | 54.19 | 66.35 | 1610 |
+| 12:23:36 | Day/night | `contaminated` | 36.92 | 34.85 | 38.92 | 2217 |
+| 12:27:55 | Day | `complete` | 28.64 | 47.90 | 60.36 | 8592 |
+| 12:27:55 | Night | `failed` | 28.48 | 44.65 | 53.45 | 3301 |
+
+### Dynamic Benchmark
+
+Both sessions used an eight-second warm-up and a 120-second flight window. Timing uses successful DXGI Present calls (`S_OK`) and retains long intervals.
+
+#### Morning flight
+
+The **05:55:35** session began measuring the flight at **06:02:09.269**. Its 3,194 timestamps yielded 3,193 intervals averaging 37.56 ms. The longest 32 intervals determined the 1% low. Of 309 intervals over 50 ms, seven exceeded 100 ms.
+
+The 519.08 ms gap between Presents occurred at 19.952–20.471 s. Camera samples also had a gap over 500 ms. The time-of-day event at 12 s provided 1.60 s of validation data against a 1.70 s minimum. Conditions settled in 0.092 s. The journal flags were `sampling_gap_over_500ms`, `event_at_12s` and `present_gap_over_500ms`. Phase boundaries below are rounded to seconds.
+
+| Phase | Time (s) | Avg FPS | 1% low | P95 ms | P99 ms | Max ms |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 01 · Slow flight | 0–6 | 24.10 | 12.68 | 62.64 | 78.38 | 79.29 |
+| 02 · Accelerate to 100 km/h | 6–16 | 21.59 | 4.38 | 69.48 | 84.09 | 427.92 |
+| 03 · Cruise at 100 km/h | 16–26 | 22.53 | 4.45 | 60.31 | 75.58 | 519.08 |
+| 04 · Accelerate to 200 km/h | 26–38 | 25.69 | 15.01 | 55.48 | 63.51 | 69.50 |
+| 05 · Cruise at 200 km/h | 38–44 | 26.33 | 6.09 | 56.09 | 80.50 | 247.96 |
+| 06 · Barrel roll | 44–49 | 27.28 | 14.77 | 50.75 | 66.43 | 68.95 |
+| 07 · Storm begins | 49–58 | 26.74 | 6.80 | 53.91 | 72.26 | 288.55 |
+| 08 · Brake | 58–60 | 27.36 | 18.38 | 51.98 | 54.41 | 54.41 |
+| 09 · Slow flight in storm | 60–67 | 26.12 | 12.54 | 53.23 | 66.59 | 92.95 |
+| 10 · Accelerate in storm | 67–76 | 26.71 | 16.00 | 54.04 | 61.11 | 64.40 |
+| 11 · Fast flight in rain | 76–94 | 27.96 | 8.66 | 52.92 | 68.10 | 270.96 |
+| 12 · Decelerate | 94–102 | 31.58 | 11.97 | 50.40 | 67.28 | 114.22 |
+| 13 · Return to 100 km/h | 102–115 | 29.46 | 15.37 | 48.01 | 60.99 | 68.79 |
+| 14 · Finish | 115–120 | 30.22 | 16.91 | 49.56 | 59.06 | 59.22 |
+
+#### Midday flight
+
+The **12:36:49** session recorded **3,500 intervals in 119.967 s**. Its longest interval was **270.75 ms**. The gap over 500 ms affected camera sampling. It does not show a half-second rendering stall. The journal provides phase percentiles but no phase maxima for this flight.
+
+| Phase | Journal ID | Avg FPS | 1% low | P95 ms | P99 ms |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 01 · Slow flight | `slow` | 27.50 | 6.47 | 50.22 | 56.06 |
+| 02 · Accelerate to 100 km/h | `ramp100` | 26.53 | 8.26 | 51.36 | 65.26 |
+| 03 · Cruise at 100 km/h | `cruise100` | 26.14 | 15.83 | 51.93 | 57.33 |
+| 04 · Accelerate to 200 km/h | `ramp200` | 27.88 | 9.51 | 49.75 | 56.30 |
+| 05 · Cruise at 200 km/h | `cruise200` | 31.98 | 19.75 | 44.33 | 50.47 |
+| 06 · Barrel roll | `barrel` | 31.73 | 18.45 | 42.94 | 52.75 |
+| 07 · Storm begins | `storm_entry` | 30.45 | 15.31 | 48.54 | 57.32 |
+| 08 · Brake | `brake` | 33.12 | 23.98 | 37.72 | 41.70 |
+| 09 · Slow flight in storm | `slow_wet` | 27.49 | 13.99 | 46.63 | 60.71 |
+| 10 · Accelerate in storm | `ramp_wet` | 26.91 | 13.11 | 49.48 | 68.11 |
+| 11 · Fast flight in rain | `fast_rain` | 29.17 | 9.81 | 51.96 | 60.66 |
+| 12 · Decelerate | `decel` | 34.57 | 17.50 | 43.05 | 54.09 |
+| 13 · Return to 100 km/h | `return100` | 30.94 | 16.76 | 46.99 | 54.73 |
+| 14 · Finish | `finish` | 29.19 | 14.24 | 52.83 | 67.80 |
+
+### Pipeline diagnostics
+
+The journal also tracks pipeline state objects (PSOs). These session-wide delays can include preparation outside the timed route. They measure different events from the frame intervals above.
+
+| Start | Uncached PSOs | Shader cache misses | PSO delays ≥50 ms | Peak PSO delay (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| 05:01:16 | 1 | 0 | 8 | 5911 |
+| 05:16:32 | 0 | 0 | 4 | 90 |
+| 05:55:35 | 0 | 0 | 4 | 308 |
+| 11:35:52 | 1 | 1 | 1 | 58 |
+| 11:40:26 | 0 | 0 | 0 | 0 |
+| 12:20:06 | 0 | 0 | 0 | 0 |
+| 12:23:36 | 0 | 0 | 0 | 0 |
+| 12:27:55 | 0 | 0 | 0 | 0 |
+| 12:36:49 | 0 | 0 | 1 | 241 |
+
+### Graphics settings
+
+All nine sessions with frame data reported the same **63 effective settings** after overrides. The launcher requested `frame_rate = unlimited` and the runner logged the numeric cap `1000`. The numeric cap does not describe measured FPS. The selected frame generator was DLSS with generation switched off.
+
+| Category | Setting | Logged value |
+| --- | --- | --- |
+| Display and timing | `resolution` | `1920x1080` |
+| Display and timing | `upscaler` | `dlss` |
+| Display and timing | `upscaler_mode` | `ultra quality` |
+| Display and timing | `frame_generation` | `off` |
+| Display and timing | `frame_generator` | `dlss` |
+| Display and timing | `frame_rate` | `1000` |
+| Display and timing | `frame_pacing` | `off` |
+| Display and timing | `frame_warp` | `on` |
+| Display and timing | `reflex` | `boost` |
+| Display and timing | `perf_overlay` | `full` |
+| Display and timing | `async_compute_enabled` | `on` |
+| Display and timing | `vrs_enabled` | `off` |
+| Lighting and reflections | `ray_reconstruction` | `on` |
+| Lighting and reflections | `bvh_quality` | `ultra` |
+| Lighting and reflections | `reflection_quality` | `ultra` |
+| Lighting and reflections | `full_reflections` | `on` |
+| Lighting and reflections | `mirror_quality` | `high` |
+| Lighting and reflections | `lighting_quality` | `high` |
+| Lighting and reflections | `global_illumination_quality` | `high` |
+| Lighting and reflections | `subsurface_scatter_quality` | `high` |
+| Shadows | `rt_directional_shadows` | `low` |
+| Shadows | `rt_dynamic_shadows` | `on` |
+| Shadows | `rt_lod_light_shadows` | `on` |
+| Shadows | `directional_screen_space_shadow_quality` | `2` |
+| Shadows | `directional_shadow_quality` | `high` |
+| Shadows | `local_shadow_quality` | `high` |
+| Shadows | `shadow_alpha_shadow_quality` | `high` |
+| Shadows | `shadow_alpha_tinted_shadows` | `on` |
+| Shadows | `shadow_grass_shadows` | `high` |
+| Shadows | `shadow_long_shadows` | `on` |
+| Shadows | `shadow_particle_shadows` | `on` |
+| Shadows | `shadow_soft_shadows` | `high` |
+| Textures | `texture_detail` | `full` |
+| Textures | `texture_quality` | `high` |
+| Textures | `texture_streaming_quality` | `high` |
+| Textures | `ped_max_texture_quality` | `ultra` |
+| Textures | `ped_prop_max_texture_quality` | `ultra` |
+| Textures | `vehicle_max_texture_quality` | `ultra` |
+| Textures | `weapon_max_texture_quality` | `high` |
+| Textures | `decal_quality` | `high` |
+| World and geometry | `crowd_density` | `100%` |
+| World and geometry | `traffic_density` | `100%` |
+| World and geometry | `draw_scale` | `100%` |
+| World and geometry | `damage_models_enabled` | `on` |
+| World and geometry | `vehicle_hd_count` | `2` |
+| World and geometry | `map_msaa` | `on` |
+| World and geometry | `decoration_resolution_shift` | `0` |
+| World and geometry | `deepsurface_quality` | `high` |
+| World and geometry | `pom_quality` | `high` |
+| World and geometry | `tessellation` | `high` |
+| World and geometry | `tree_tessellation_enabled` | `off` |
+| Hair and fur | `fur_display_quality` | `high` |
+| Hair and fur | `hair_gpu_memory_budget` | `high` |
+| Hair and fur | `hair_simulation_quality` | `high` |
+| Atmosphere and effects | `particle_quality` | `high` |
+| Atmosphere and effects | `timecycle_quality` | `medium` |
+| Atmosphere and effects | `volumetrics_lighting_quality` | `medium` |
+| Atmosphere and effects | `volumetrics_quality` | `high` |
+| Atmosphere and effects | `volumetrics_raymarch_resolution_unclamped` | `on` |
+| Water | `water_lighting_quality` | `high` |
+| Water | `water_quality` | `high` |
+| Water | `water_simulation_quality` | `high` |
+| Water | `water_surface_wave_sim_quality` | `high` |
+
+#### Launch parameters
+
+These **12 additional parameters** appear in the launch configuration only. The game log did not repeat them in its effective settings list. All 11 attempts used the same launch configuration.
+
+| Launch parameter | Requested value |
+| --- | --- |
+| `async_compute` | `1` |
+| `dlss_int8` | `off` |
+| `dlss_preset` | `default` |
+| `dstorage_cache_gb` | `default` |
+| `hdr` | `default` |
+| `kept_mips_mb` | `default` |
+| `mip_bias` | `default` |
+| `no_tearing` | `0` |
+| `ray_tracing` | `hardware` |
+| `rr_preset` | `auto` |
+| `ultrawide` | `0` |
+| `vsync` | `off` |
+
+### Setup and launcher checks
+
+These are previously recorded checks. They cover installation and benchmark tooling. The gameplay sessions above remain unscored.
+
+| Recorded suite | Result | Coverage |
+| --- | ---: | --- |
+| Setup 3.4 QA | 29/29 passed | Clean install, upgrade, migrations, source export, integrity checks, user file preservation, rollback and refusal of unsafe destinations |
+| Python | 18/18 passed | Benchmark tooling tests. The saved summary gives a count without individual case names. |
+| Rust | 24/24 passed | Selected launcher benchmark tests covering overrides, profile mapping, downloads, scoring, failures, cancellation and journal recovery. A further 758 tests were filtered out. |
+
+Setup QA verified the 201 application files and 38 images on clean install and upgrade. The upgrade fixture preserved 15 user files and their timestamps. A forced rollback after 239 writes restored the original files. The source export contained 1,570 entries. These checks do not verify redistribution rights or establish that a public source checkout reproduces the installer.
+
+---
+
+**VODKA 0.9.2 documentation** follows. The requirements, downloads and build instructions below describe the earlier community build by **rdj415**.
 
 ## Big Screen Mode
 
@@ -21,6 +289,8 @@ VODKA (by **skuza**) is a high-performance standalone Windows x64 fork of `larp`
 
 ## Requirements
 
+**Version 0.9.2 only.** For the hardware used with Kestrel Preview, see [Test system](#test-system).
+
 - **Minimum GPU** is **NVIDIA RTX** or **AMD Radeon RX 6000+ (RDNA 2+)**, with **8 GB or more of VRAM** on either family. NVIDIA RTX is the tested Windows configuration. GPUs without mesh shaders may show missing objects.
 - ⚠️ AMD Radeon support is experimental (RDNA 2 or newer). Even high-end GPUs may crash, show missing textures or fail to start. Start with FSR and frame generation off.
 - Selected Radeon RX 7000 cards enable the car glass shader by default. RX 6000, RX 9000 and unrecognized Radeon devices skip it because some drivers hang or crash during compilation. Car windows may appear dark or flicker when it is skipped. Set `LARP_AMD_GLASS_PREPASS=0` before starting the launcher to disable the shader on other Radeon cards.
@@ -29,6 +299,8 @@ VODKA (by **skuza**) is a high-performance standalone Windows x64 fork of `larp`
 - On Windows, Microsoft Direct3D 12 Agility SDK 1.620.2 beside the executable. The downloader also offers DLSS, FidelityFX, Streamline, and SDL3 for the features you use.
 
 ## Quick start
+
+**Version 0.9.2 only.** The filenames below refer to the earlier release format.
 
 For a per-user Windows installation, download `VODKA-Setup.exe` and `SHA256SUMS.txt` from the same release. Compare the installer hash using `Get-FileHash -Algorithm SHA256 .\VODKA-Setup.exe` before running it. Choose a dedicated VODKA folder.
 
