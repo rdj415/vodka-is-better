@@ -14,7 +14,7 @@ body:
     attributes:
       label: VODKA version
       description: Include the release tag or build ID. On Windows, check the bottom of the launcher sidebar.
-      placeholder: v0.6.3
+      placeholder: v0.9.3-kestrel-preview
     validations:
       required: true
 
@@ -54,10 +54,13 @@ body:
   - type: dropdown
     id: console
     attributes:
-      label: Console profile
+      label: Graphics profile
+      description: Choose the graphics profile selected in the PC launcher.
       options:
         - Series S
         - Series X
+        - PS5 Pro (PC graphics profile)
+        - Other / custom / unknown
     validations:
       required: true
 
@@ -101,6 +104,20 @@ body:
         3. Crash after ~10 minutes
     validations:
       required: true
+
+  - type: textarea
+    id: streaming-observation
+    attributes:
+      label: Road texture and NPC loading (optional)
+      description: If you noticed blurry roads, delayed textures or NPCs appearing late, describe the conditions and whether they loaded after you slowed down or stopped. Leave blank for unrelated reports.
+      placeholder: |
+        Location or route:
+        Approximate driving speed:
+        Time of day and weather:
+        Internal and output resolution (if known):
+        Did textures or NPCs catch up after stopping?
+    validations:
+      required: false
 
   - type: textarea
     id: logs
