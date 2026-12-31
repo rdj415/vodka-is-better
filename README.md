@@ -7,11 +7,25 @@ An independent community build maintained by **rdj415**. Original VODKA project 
 **VODKA Is Better 0.9.3** is an experimental Windows x64 build. **Kestrel** is the codename for this community update, named after a small falcon (пустельга). The name has no connection to any official game technology. The project is independent of the game's developer and publisher.
 
 > [!IMPORTANT]
-> **Setup 3.4 is on hold.** No Kestrel installer is available from this repository. Distribution permissions for bundled artwork and a benchmark component remain unconfirmed. The installer also contains local build paths. Check [GitHub Releases](https://github.com/rdj415/vodka-is-better/releases) for availability. The [0.9.2 instructions](#quick-start) apply to the earlier version.
+> **[Kestrel Preview · Setup 3.5 for Windows x64](https://github.com/rdj415/vodka-is-better/releases/tag/v0.9.3-kestrel-preview)** is a test build. The installer is **unsigned** and Windows SmartScreen may show a warning. Verify its SHA-256 before running it. The game is supplied separately.
+
+[Download Setup 3.5](https://github.com/rdj415/vodka-is-better/releases/download/v0.9.3-kestrel-preview/VODKA-0.9.3-Kestrel-Setup-3.5.exe) · [SHA256SUMS.txt](https://github.com/rdj415/vodka-is-better/releases/download/v0.9.3-kestrel-preview/SHA256SUMS.txt) · [Release notes](https://github.com/rdj415/vodka-is-better/releases/tag/v0.9.3-kestrel-preview)
+
+| Windows installer | Value |
+| --- | --- |
+| File | `VODKA-0.9.3-Kestrel-Setup-3.5.exe` |
+| Size | 158,732,800 bytes |
+| SHA-256 | `EF1B68858DEE36B66910AE2EB917A787FD54FCA7F841BE359CCDE3C982D1E7F7` |
+
+For a clean install, choose an empty folder outside the game directory. To upgrade a compatible copy, close the launcher and game and select the existing application folder. The launcher needs Microsoft Edge WebView2. Open the arrow next to **Play** and choose **Big Screen Mode**.
+
+**Big Screen now includes five tracks inside the launcher.** No separate music download is needed. Setup adds 33 wallpapers and five matching covers. You can still add your own MP3s under `big-screen/music`. Local files take priority over built-in tracks with matching names. Big Screen lists up to 128 tracks in total.
+
+For the build-specific source, open the installer details (**Сведения**) and select **Сохранить исходники…** before installation. The public tag points to the repository documentation. The source export includes launcher and installer code, build instructions and notices. Recordings, artwork and third-party components retain their own terms.
 
 [Frame times](#frame-rates-and-frame-times) · [Run status](#session-log) · [Memory](#ram-and-vram) · [Flights](#dynamic-benchmark) · [Graphics](#graphics-settings) · [Setup checks](#setup-and-launcher-checks) · [0.9.2 guide](#big-screen-mode) · [Credits](#license-and-credits)
 
-The preview adds a PS5 Pro graphics profile, a two-minute Dynamic Benchmark flight and a benchmark history that keeps frame data even when a run fails validation. The launcher can download components through SOCKS5 and shows the shader cache folder before preparation. Setup 3.4 retains the existing 0.9.3 shader cache key. Reuse depends on the GPU profile and graphics settings.
+The preview adds a PS5 Pro graphics profile, a two-minute Dynamic Benchmark flight and a benchmark history that keeps frame data even when a run fails validation. The launcher can download components through SOCKS5 and shows the shader cache folder before preparation. Setup 3.5 retains the existing 0.9.3 shader cache key. Reuse depends on the GPU profile and graphics settings.
 
 ### Test system
 
@@ -256,7 +270,9 @@ These **12 additional parameters** appear in the launch configuration only. The 
 
 ### Setup and launcher checks
 
-These are previously recorded checks. They cover installation and benchmark tooling. The gameplay sessions above remain unscored.
+**Setup 3.5 passed 30 installer checks**, including a clean install, an upgrade from 3.4 with personal files, and rollback. **31 selected Rust tests passed** across the benchmark and media library, including the portable library test run separately. All five embedded tracks matched the original MP3s byte for byte and decoded successfully. These checks did not include a live listening session in Big Screen. No new gameplay benchmarks were run for 3.5.
+
+The following earlier results cover Setup 3.4 and its benchmark tools.
 
 | Recorded suite | Result | Coverage |
 | --- | ---: | --- |
@@ -264,7 +280,7 @@ These are previously recorded checks. They cover installation and benchmark tool
 | Python | 18/18 passed | Benchmark tooling tests. The saved summary gives a count without individual case names. |
 | Rust | 24/24 passed | Selected launcher benchmark tests covering overrides, profile mapping, downloads, scoring, failures, cancellation and journal recovery. A further 758 tests were filtered out. |
 
-Setup QA verified the 201 application files and 38 images on clean install and upgrade. The upgrade fixture preserved 15 user files and their timestamps. A forced rollback after 239 writes restored the original files. The source export contained 1,570 entries. These checks do not verify redistribution rights or establish that a public source checkout reproduces the installer.
+Setup 3.4 QA verified the 201 application files and 38 images on clean install and upgrade. The upgrade fixture preserved 15 user files and their timestamps. A forced rollback after 239 writes restored the original files. The source export contained 1,570 entries. Setup 3.5 includes an updated source export with 1,573 entries.
 
 ---
 
